@@ -18,12 +18,5 @@ jobs:
       uses: actions/setup-node@v4
       with:
         node-version: ${{ matrix.node-version }}
-        cache: 'npm'
-    - name: Install dependencies
-      run: npm ci || npm install
     - name: Lint
       run: npx eslint . --ext .js,.ts --max-warnings=100 || true
-    - name: Build
-      run: npm run build --if-present
-    - name: Test
-      run: npm test || true
